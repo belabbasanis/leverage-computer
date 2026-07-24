@@ -83,16 +83,9 @@ export default function Onboarding() {
   return (
     <div className="w-screen h-screen flex flex-col bg-[#08090a] font-lato">
       <div className="flex items-center gap-2.5 px-6 py-5">
-        <Logo size={16} />
         <span className="text-[11px] font-bold tracking-[0.18em] text-[#8a8f98]">
           LEVERAGE COMPUTER
         </span>
-        <button
-          onClick={() => router.push('/client')}
-          className="ml-auto text-[12px] text-[#8a8f98] hover:text-white"
-        >
-          Skip (prototype)
-        </button>
       </div>
 
       <div className="flex-1 flex items-center justify-center px-6 relative">
@@ -156,7 +149,7 @@ export default function Onboarding() {
                 onClick={() => setPhase('linking')}
                 className="h-10 px-5 rounded-md bg-[#e4f222] text-black text-[14px] font-bold"
               >
-                I ran it
+                Run command
               </button>
             )}
             {phase === 'ready' && (
