@@ -45,7 +45,7 @@ const AgentMessage = ({
           <span className={`text-[10px] uppercase tracking-wide border rounded px-1 py-[1px] ${badgeClass}`}>
             {badge}
           </span>
-          <span className="text-[11px] text-[#8a8b8d]">{time}</span>
+          <span className="text-[11px] text-[#a5a9b0]">{time}</span>
         </div>
         <div className="text-[15px] leading-[1.46] text-channel-gray max-w-[640px]">
           {children}
@@ -68,7 +68,7 @@ const AgentMessage = ({
           </div>
         )}
         {chosen && (
-          <div className="mt-2 text-[12px] text-[#8a8b8d]">
+          <div className="mt-2 text-[12px] text-[#a5a9b0]">
             you chose{' '}
             <span className="text-white font-bold border border-[#797c814d] rounded px-1.5 py-[1px]">
               {chosen}

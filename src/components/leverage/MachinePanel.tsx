@@ -3,6 +3,7 @@ import { useContext } from 'react';
 
 import { AppContext } from '@/lib/app-context';
 import Close from '../icons/Close';
+import Reveal from './Reveal';
 
 /*
   The machine panel — boring-vm.
@@ -24,11 +25,13 @@ const MachinePanel = () => {
         <span className="text-[14px] font-bold text-white font-mono">
           boring-vm
         </span>
-        <span className="text-[11px] text-[#8a8b8d] font-mono">
+        <span className="text-[11px] text-[#b0b4bc] font-mono tabular-nums">
           up {uptime}
         </span>
         <button
           onClick={() => setShowMachine(false)}
+          aria-label="Close machine panel"
+          title="Close machine panel"
           className="ml-auto opacity-60 hover:opacity-100"
         >
           <Close color="var(--secondary)" size={16} />
@@ -36,65 +39,68 @@ const MachinePanel = () => {
       </div>
 
       <div className="flex-1 overflow-y-auto p-4 flex flex-col gap-5">
-        <p className="text-[11.5px] leading-relaxed text-[#8a8b8d]">
+        <p className="text-[11.5px] leading-relaxed text-[#b0b4bc]">
           Your company&apos;s computer. Everything here is a real file your
           team and agents share — nothing lives only in chat.
         </p>
 
         {/* filesystem */}
         <div>
-          <div className="text-[10px] uppercase tracking-[0.1em] text-[#8a8b8d] mb-2">
+          <div className="text-[10px] uppercase tracking-[0.1em] text-[#b0b4bc] mb-2">
             Filesystem
           </div>
           <div className="flex flex-col gap-1.5 font-mono text-[12px]">
             {tree.map((f) => (
-              <div
-                key={f.name}
-                className={`lv-fade-in flex items-center gap-2 ${
-                  f.active
-                    ? 'text-[#e4f222]'
-                    : f.locked
-                    ? 'text-[#6b6d71]'
-                    : 'text-[#b9bbbe]'
-                }`}
-              >
-                <span className="text-[#8a8b8d]">
-                  {f.kind === 'dir' ? '▸' : '·'}
-                </span>
-                <span className="truncate">{f.name}</span>
-                {f.locked && <span className="text-[10px]">🔒</span>}
-                {f.active && (
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#e4f222] animate-pulse" />
-                )}
-              </div>
+              <Reveal key={f.name}>
+                <div
+                  className={`flex items-center gap-2 ${
+                    f.active
+                      ? 'text-[#e4f222]'
+                      : f.locked
+                      ? 'text-[#8a9099]'
+                      : 'text-[#b9bbbe]'
+                  }`}
+                >
+                  <span className="text-[#b0b4bc]">
+                    {f.kind === 'dir' ? '▸' : '·'}
+                  </span>
+                  <span className="truncate">{f.name}</span>
+                  {f.locked && <span className="text-[10px]">🔒</span>}
+                  {f.active && (
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#e4f222] animate-pulse" />
+                  )}
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
 
         {/* processes */}
         <div>
-          <div className="text-[10px] uppercase tracking-[0.1em] text-[#8a8b8d] mb-2">
+          <div className="text-[10px] uppercase tracking-[0.1em] text-[#b0b4bc] mb-2">
             Processes
           </div>
           <div className="flex flex-col gap-2 font-mono text-[12px]">
             {processes.map((p) => (
-              <div key={p.name} className="lv-fade-in flex items-center gap-2">
-                <span
-                  className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                    p.done ? 'bg-[#4b4d52]' : 'bg-[#3daa7c] animate-pulse'
-                  }`}
-                />
-                <span
-                  className={`truncate ${
-                    p.done ? 'text-[#6b6d71]' : 'text-[#d0d2d3]'
-                  }`}
-                >
-                  {p.name}
-                </span>
-                <span className="ml-auto text-[10px] text-[#8a8b8d] shrink-0">
-                  {p.done ? 'done' : p.meta}
-                </span>
-              </div>
+              <Reveal key={p.name}>
+                <div className="flex items-center gap-2">
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                      p.done ? 'bg-[#4b4d52]' : 'bg-[#3daa7c] animate-pulse'
+                    }`}
+                  />
+                  <span
+                    className={`truncate ${
+                      p.done ? 'text-[#8a9099]' : 'text-[#d0d2d3]'
+                    }`}
+                  >
+                    {p.name}
+                  </span>
+                  <span className="ml-auto text-[10px] text-[#b0b4bc] shrink-0">
+                    {p.done ? 'done' : p.meta}
+                  </span>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>

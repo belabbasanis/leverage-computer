@@ -10,6 +10,7 @@ import {
 import { AppContext } from '@/lib/app-context';
 import AgentMessage from '@/components/leverage/AgentMessage';
 import MachinePanel from '@/components/leverage/MachinePanel';
+import Reveal from '@/components/leverage/Reveal';
 import { GmailLogo, ToolRow } from '@/components/leverage/ToolLogos';
 import Desktop from '@/components/icons/Desktop';
 import Hash from '@/components/icons/Hash';
@@ -114,7 +115,7 @@ const Page = () => {
   const seeded = SEEDED_CHANNEL_INTRO[channel.name];
 
   return (
-    <div className="channel w-full h-full flex flex-col bg-[#1a1d21]">
+    <main id="main" className="channel w-full h-full flex flex-col bg-[#1a1d21]">
       <div className="flex flex-1 min-h-0">
         {/* main column */}
         <div className="relative flex-1 min-w-0 flex flex-col">
@@ -133,7 +134,7 @@ const Page = () => {
                 <span className="text-[16px] font-[900] text-white">
                   Leverage
                 </span>
-                <span className="hidden md:inline text-[12px] text-[#8a8b8d]">
+                <span className="hidden md:inline text-[12px] text-[#a5a9b0]">
                   your workspace agent · runs on boring-vm
                 </span>
               </>
@@ -146,8 +147,8 @@ const Page = () => {
               </>
             )}
             <div className="ml-auto flex items-center gap-1">
-              <IconButton icon={<UserAdd color="var(--secondary)" />} />
-              <IconButton icon={<Headphones color="var(--secondary)" />} />
+              <IconButton label="Invite people" icon={<UserAdd color="var(--secondary)" />} />
+              <IconButton label="Start huddle" icon={<Headphones color="var(--secondary)" />} />
               <button
                 onClick={() => setShowMachine(!showMachine)}
                 title="Toggle machine panel"
@@ -174,30 +175,33 @@ const Page = () => {
             {isDm ? (
               <>
                 <div className="px-5 pb-3 mb-2 border-b border-[#797c814d]">
-                  <div className="text-[17px] font-[900] text-white">
+                  <h1 className="text-[17px] font-[900] text-white">
                     Leverage
-                  </div>
-                  <p className="text-[13px] leading-relaxed text-[#8a8b8d] mt-1 max-w-[560px]">
+                  </h1>
+                  <p className="text-[13px] leading-relaxed text-[#a5a9b0] mt-1 max-w-[560px]">
                     Your workspace agent. It runs on your company&apos;s
                     computer. Everything it does is visible.
                   </p>
                 </div>
 
                 {stage >= 1 && (
-                  <AgentMessage time="9:41 AM">
-                    Welcome, Anis. Your work now lives on{' '}
-                    <b className="text-white">boring-vm</b> — your
-                    company&apos;s own computer. It runs all the time. Your
-                    tools are connected:
-                    <span className="block mt-2.5">
-                      <ToolRow size={18} />
-                    </span>
-                  </AgentMessage>
+                  <Reveal>
+                    <AgentMessage time="9:41 AM">
+                      Welcome, Anis. Your work now lives on{' '}
+                      <b className="text-white">boring-vm</b> — your
+                      company&apos;s own computer. It runs all the time. Your
+                      tools are connected:
+                      <span className="block mt-2.5">
+                        <ToolRow size={18} />
+                      </span>
+                    </AgentMessage>
+                  </Reveal>
                 )}
 
                 {/* ── the email, in the thread ── */}
                 {stage >= 2 && (
-                  <AgentMessage time="9:41 AM">
+                  <Reveal>
+                    <AgentMessage time="9:41 AM">
                     <b className="text-white">One new email needs you.</b>
                     <span className="block mt-2.5 max-w-[560px] rounded-lg border border-[#797c814d] bg-[#141517] overflow-hidden">
                       <span className="flex items-center gap-2.5 px-3.5 py-2.5 border-b border-[#23252a]">
@@ -205,10 +209,10 @@ const Page = () => {
                         <span className="text-[13.5px] font-bold text-white">
                           {EMAIL.fromName}
                         </span>
-                        <span className="text-[12px] text-[#8a8b8d]">
+                        <span className="text-[12px] text-[#a5a9b0]">
                           {EMAIL.fromOrg}
                         </span>
-                        <span className="ml-auto text-[11px] text-[#62666d]">
+                        <span className="ml-auto text-[11px] text-[#a5a9b0]">
                           via Gmail · {EMAIL.age}
                         </span>
                       </span>
@@ -245,41 +249,47 @@ const Page = () => {
                         )}
                       </span>
                     </span>
-                  </AgentMessage>
+                    </AgentMessage>
+                  </Reveal>
                 )}
 
                 {/* ── reply sent → offer to start ── */}
                 {replied && (
-                  <AgentMessage
-                    time="9:42 AM"
-                    actions={['Start the work', 'Not now']}
-                    onAction={startWork}
-                    chosen={startChoice}
-                  >
-                    Reply sent. You promised Sarah a proposal by Friday.
-                    Should we start now? I have her email and your past bids.
-                  </AgentMessage>
+                  <Reveal>
+                    <AgentMessage
+                      time="9:42 AM"
+                      actions={['Start the work', 'Not now']}
+                      onAction={startWork}
+                      chosen={startChoice}
+                    >
+                      Reply sent. You promised Sarah a proposal by Friday.
+                      Should we start now? I have her email and your past bids.
+                    </AgentMessage>
+                  </Reveal>
                 )}
 
                 {/* ── the second agent joins the same thread ── */}
                 {drafterStage >= 1 && (
-                  <div className="px-5 py-1.5 text-center text-[11.5px] text-[#62666d]">
-                    — Drafter joined · brought pricing/2025-bids.md —
-                  </div>
+                  <Reveal>
+                    <div className="px-5 py-1.5 text-center text-[11.5px] text-[#a5a9b0]">
+                      — Drafter joined · brought pricing/2025-bids.md —
+                    </div>
+                  </Reveal>
                 )}
 
                 {drafterStage >= 2 && (
-                  <AgentMessage
-                    time="9:42 AM"
-                    name="Drafter"
-                    badge="proposal agent"
-                    badgeClass="text-[#a5a8f8] border-[#6366f166]"
-                    avatar={DrafterAvatar}
-                  >
-                    On it. I read Sarah&apos;s email and your 2025 bids.
-                    Outline:
+                  <Reveal>
+                    <AgentMessage
+                      time="9:42 AM"
+                      name="Drafter"
+                      badge="proposal agent"
+                      badgeClass="text-[#a5a8f8] border-[#6366f166]"
+                      avatar={DrafterAvatar}
+                    >
+                      On it. I read Sarah&apos;s email and your 2025 bids.
+                      Outline:
                     <span className="block mt-2 max-w-[560px] rounded-md border border-[#797c814d] bg-[#141517] p-3 font-mono text-[12px] leading-relaxed">
-                      <span className="block text-[#8a8b8d]">
+                      <span className="block text-[#a5a9b0]">
                         clients/meridian/proposal-draft.md · drafting on
                         boring-vm
                       </span>
@@ -296,66 +306,73 @@ const Page = () => {
                         4. Team & references
                       </span>
                     </span>
-                  </AgentMessage>
+                    </AgentMessage>
+                  </Reveal>
                 )}
 
                 {drafterStage >= 3 && (
-                  <AgentMessage
-                    time="9:43 AM"
-                    name="Drafter"
-                    badge="proposal agent"
-                    badgeClass="text-[#a5a8f8] border-[#6366f166]"
-                    avatar={DrafterAvatar}
-                    actions={['$320k — match 2025', '$380k — premium']}
-                    onAction={setPrice}
-                    chosen={price}
-                  >
-                    One call only you can make. Your 2025 Dallas bid was
-                    $320k. Sarah&apos;s budget goes to $400k. Match, or go
-                    premium?
-                  </AgentMessage>
-                )}
-
-                {price && (
-                  <AgentMessage
-                    time="9:43 AM"
-                    name="Drafter"
-                    badge="proposal agent"
-                    badgeClass="text-[#a5a8f8] border-[#6366f166]"
-                    avatar={DrafterAvatar}
-                  >
-                    Locked at <b className="text-white">{price.split(' ')[0]}</b>.
-                    Drafting now — watch boring-vm. Full draft in ~20 minutes.
-                    Files live in{' '}
-                    <button
-                      onClick={() => setChannel(MERIDIAN_CHANNEL)}
-                      className="font-mono text-[13px] text-[#4ec9b0] underline underline-offset-2"
+                  <Reveal>
+                    <AgentMessage
+                      time="9:43 AM"
+                      name="Drafter"
+                      badge="proposal agent"
+                      badgeClass="text-[#a5a8f8] border-[#6366f166]"
+                      avatar={DrafterAvatar}
+                      actions={['$320k — match 2025', '$380k — premium']}
+                      onAction={setPrice}
+                      chosen={price}
                     >
-                      #client-meridian
-                    </button>
-                    . <b className="text-white">Nothing goes to Sarah without
-                    your approval.</b>
-                  </AgentMessage>
+                      One call only you can make. Your 2025 Dallas bid was
+                      $320k. Sarah&apos;s budget goes to $400k. Match, or go
+                      premium?
+                    </AgentMessage>
+                  </Reveal>
                 )}
 
                 {price && (
-                  <div className="mx-5 mt-3 max-w-[640px] rounded-lg border border-[#797c814d] bg-[#212428] p-4">
-                    <div className="text-[14px] font-bold text-white">
-                      Work like this is shareable.
-                    </div>
-                    <p className="text-[13px] leading-relaxed text-[#8a8b8d] mt-1">
-                      Your first teammate arrives with all of this already in
-                      their context. The email, the draft, the files.
-                    </p>
-                    <div className="flex gap-2 mt-3">
-                      <button className="h-[30px] px-3 rounded-md bg-[#e4f222] text-black text-[13px] font-bold">
-                        Invite a teammate
+                  <Reveal>
+                    <AgentMessage
+                      time="9:43 AM"
+                      name="Drafter"
+                      badge="proposal agent"
+                      badgeClass="text-[#a5a8f8] border-[#6366f166]"
+                      avatar={DrafterAvatar}
+                    >
+                      Locked at <b className="text-white">{price.split(' ')[0]}</b>.
+                      Drafting now — watch boring-vm. Full draft in ~20 minutes.
+                      Files live in{' '}
+                      <button
+                        onClick={() => setChannel(MERIDIAN_CHANNEL)}
+                        className="font-mono text-[13px] text-[#4ec9b0] underline underline-offset-2"
+                      >
+                        #client-meridian
                       </button>
-                      <button className="h-[30px] px-3 rounded-md border border-[#797c814d] text-[13px] font-bold text-sidebar-gray hover:bg-hover-gray">
-                        Later
-                      </button>
+                      . <b className="text-white">Nothing goes to Sarah without
+                      your approval.</b>
+                    </AgentMessage>
+                  </Reveal>
+                )}
+
+                {price && (
+                  <Reveal>
+                    <div className="mx-5 mt-3 max-w-[640px] rounded-lg border border-[#797c814d] bg-[#212428] p-4">
+                      <div className="text-[14px] font-bold text-white">
+                        Work like this is shareable.
+                      </div>
+                      <p className="text-[13px] leading-relaxed text-[#a5a9b0] mt-1">
+                        Your first teammate arrives with all of this already in
+                        their context. The email, the draft, the files.
+                      </p>
+                      <div className="flex gap-2 mt-3">
+                        <button className="h-[30px] px-3 rounded-md bg-[#e4f222] text-black text-[13px] font-bold">
+                          Invite a teammate
+                        </button>
+                        <button className="h-[30px] px-3 rounded-md border border-[#797c814d] text-[13px] font-bold text-sidebar-gray hover:bg-hover-gray">
+                          Later
+                        </button>
+                      </div>
                     </div>
-                  </div>
+                  </Reveal>
                 )}
 
                 {userMsgs.map((m) => (
@@ -371,7 +388,7 @@ const Page = () => {
                         <span className="text-[15px] font-[900] text-white">
                           Anis
                         </span>
-                        <span className="text-[11px] text-[#8a8b8d]">now</span>
+                        <span className="text-[11px] text-[#a5a9b0]">now</span>
                       </div>
                       <div className="text-[15px] leading-[1.46] text-channel-gray">
                         {m.text}
@@ -383,10 +400,10 @@ const Page = () => {
             ) : (
               <>
                 <div className="px-5 pb-3 mb-2 border-b border-[#797c814d]">
-                  <div className="text-[17px] font-[900] text-white">
+                  <h1 className="text-[17px] font-[900] text-white">
                     # {channel.name}
-                  </div>
-                  <p className="text-[13px] leading-relaxed text-[#8a8b8d] mt-1 max-w-[560px]">
+                  </h1>
+                  <p className="text-[13px] leading-relaxed text-[#a5a9b0] mt-1 max-w-[560px]">
                     {channel.id === MERIDIAN_CHANNEL.id
                       ? 'The Meridian proposal lives here — files, drafts, and the email thread.'
                       : 'Built from your imported sessions. Everything below is a real file on boring-vm.'}
@@ -450,7 +467,7 @@ const Page = () => {
                 placeholder={
                   isDm ? 'Message Leverage' : `Message #${channel.name}`
                 }
-                className="flex-1 bg-transparent outline-none text-[14px] text-white placeholder:text-[#8a8b8d]"
+                className="flex-1 bg-transparent outline-none text-[14px] text-white placeholder:text-[#a5a9b0]"
               />
               <Send color="var(--secondary)" size={16} />
             </div>
@@ -458,7 +475,7 @@ const Page = () => {
         </div>
         <MachinePanel />
       </div>
-    </div>
+    </main>
   );
 };
 

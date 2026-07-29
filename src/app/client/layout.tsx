@@ -142,22 +142,24 @@ const Layout = ({ children }: LayoutProps) => {
                 <div className="flex justify-end basis-full mr-3">
                   <div className="flex gap-1 items-center">
                     <IconButton
+                      label="Back"
                       icon={<ArrowBack color="var(--primary)" />}
                       disabled
                     />
                     <IconButton
+                      label="Forward"
                       icon={<ArrowForward color="var(--primary)" />}
                       disabled
                     />
                   </div>
                   <div className="flex items-center ml-1">
-                    <IconButton icon={<Clock color="var(--primary)" />} />
+                    <IconButton label="History" icon={<Clock color="var(--primary)" />} />
                   </div>
                 </div>
               </div>
               <SearchBar placeholder={`Search ${workspace?.name}`} />
               <div className="hidden sm:flex flex-[1_0_auto] items-center justify-end mr-1">
-                <IconButton icon={<Help color="var(--primary)" />} />
+                <IconButton label="Help" icon={<Help color="var(--primary)" />} />
               </div>
             </div>
           )}
